@@ -135,6 +135,7 @@ body.edit #mapbox{position:absolute!important;inset:0;height:auto!important;min-
 body.edit #mapnote{padding:10px 14px!important;flex:1 1 auto}body.edit #mapnote b{font-size:17px;margin:0}body.edit #dock{padding:0 12px 12px;background:none}body.edit #mapnote>div{margin-top:8px;gap:6px}#plan #mapnote .sb{display:block;font-size:13px;line-height:1.45;color:#8a3b00;font-weight:600}
 body.edit #plan #mapnote>div .small{flex:0 1 auto;min-height:44px;padding:4px 14px;font-size:15px}body.edit #plan #pickok .ok{min-height:52px;font-size:17px}body.edit #mapnote .pl{max-height:190px;overflow-y:auto}
 .lg2{display:block;font-size:12px;line-height:1.8;color:#4a535c}.lg2 em{font-style:normal;white-space:nowrap;display:inline-block;margin-right:10px}.lg2 i{display:inline-block;width:22px;height:5px;border-radius:2px;margin-right:5px;vertical-align:middle}body.edit .leaflet-tooltip-pane{display:none}
+#map{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#lines{display:none}body.edit #lines{position:absolute;left:10px;top:calc(60px + var(--sat));z-index:6;display:flex;gap:8px}#plan #lines button{min-height:44px;padding:4px 14px;border-radius:10px;background:#fff;font-size:14px;font-weight:600;box-shadow:0 1px 5px #0005}#plan #lines button[aria-pressed=true]{background:#111;color:#fff}
 body.edit #layers{top:calc(10px + var(--sat));bottom:auto;flex-direction:row!important}body.edit .leaflet-bottom{bottom:var(--ph,120px)}
 @media (orientation:landscape){body.edit #panel{flex-direction:row;align-items:flex-end}body.edit #dock{flex:0 0 250px;padding:12px 12px 12px 0}}
 /* コマ表 */
@@ -234,23 +235,21 @@ body.riding{background:#16181a;overflow:hidden}
     </div>
     <button id="openPrev">前回のコマ図を開く<small></small></button>
     <p id="offst" role="status"></p>
-    <details class="about"><summary>このアプリについて（v1.0.10）</summary><p class="hint" id="mapst"></p><button class="small" id="mapDel" hidden>保存した地図を削除</button>
-      <p class="hint"><b>v1.0.10（2027-01-02）</b></p><p class="hint" style="display:flex;gap:10px;align-items:center"><img id="icoimg" alt="" width="48" height="48" style="border-radius:11px"><span id="icomsg"></span></p><p class="hint">道路データ © OpenStreetMap contributors。経路 Valhalla（FOSSGIS）。地図 OpenFreeMap © OpenMapTiles。航空写真、地理院地図、地名検索 国土地理院。コマの書式と記号は、2026年FIM世界ラリーレイド選手権の規則を参考にしたものです。</p></details>
+    <details class="about"><summary>このアプリについて（v1.0.11）</summary><p class="hint" id="mapst"></p><button class="small" id="mapDel" hidden>保存した地図を削除</button>
+      <p class="hint"><b>v1.0.11（2027-01-02）</b></p><img id="icoimg" alt="" hidden><p class="hint">道路データ © OpenStreetMap contributors。経路 Valhalla（FOSSGIS）。地図 OpenFreeMap © OpenMapTiles。航空写真、地理院地図、地名検索 国土地理院。コマの書式と記号は、2026年FIM世界ラリーレイド選手権の規則を参考にしたものです。</p></details>
   </div>
-  <div id="mapbox"><div id="map" aria-label="地図"></div><svg id="cross" viewBox="-32 -32 64 64" aria-hidden="true"><path d="M0-30V-14M0 30V14M-30 0H-14M30 0H14" stroke="#fff" stroke-width="7"/><path d="M0-29V-14M0 29V14M-29 0H-14M29 0H14" stroke="#cf1f1f" stroke-width="3"/><circle r="5" fill="#cf1f1f" stroke="#fff" stroke-width="2"/></svg><div id="layers" role="group" aria-label="地図の種類"><button data-m="std">地図</button><button data-m="photo">航空写真</button><button data-m="gsi">地理院</button></div></div>
+  <div id="mapbox"><div id="map" aria-label="地図"></div><svg id="cross" viewBox="-32 -32 64 64" aria-hidden="true"><path d="M0-30V-14M0 30V14M-30 0H-14M30 0H14" stroke="#fff" stroke-width="7"/><path d="M0-29V-14M0 29V14M-29 0H-14M29 0H14" stroke="#cf1f1f" stroke-width="3"/><circle r="5" fill="#cf1f1f" stroke="#fff" stroke-width="2"/></svg><div id="layers" role="group" aria-label="地図の種類"><button data-m="std">地図</button><button data-m="photo">航空写真</button><button data-m="gsi">地理院</button></div><div id="lines"><button id="dotB" aria-pressed="false">点線を隠す</button><button id="hidB" aria-pressed="false" hidden></button></div></div>
   <div id="panel">
   <div id="mapnote"><span></span><div></div></div>
   <div id="form" data-v="cond">
     <div class="view v-ex">
       <div class="head"><button class="back" data-top>‹ トップ</button><h1>ダート探索</h1></div>
       <div id="exl"></div>
-      <p class="hint">入口までの案内は、Googleマップまたはマップ（Apple）で行います。</p>
     </div>
     <div class="view v-dirt">
       <div class="head"><button class="back" data-top>‹ トップ</button><h1>ダート登録</h1></div>
       <div id="lib"></div>
       <div class="row"><button class="small" id="mapArea">表示範囲の地図を保存</button><button class="small" id="addGpx">GPXから登録</button><button class="small" id="bkOut">バックアップ</button><button class="small" id="bkIn">復元</button></div>
-      <p class="hint">登録したダートは、コマ図ナビの「経由するダート」で使用する区間を選択できます。</p>
     </div>
     <div class="view v-cond">
       <div class="head"><button class="back" data-top>‹ トップ</button><h1>コマ図ナビ</h1></div>
@@ -261,7 +260,7 @@ body.riding{background:#16181a;overflow:hidden}
         <div class="opt"><button data-o="dirt">経由するダート<span></span></button><div hidden><div id="dirts"></div><div class="row"><button class="small" id="toDirt">ダート登録を開く</button></div></div></div>
         <div class="opt"><button data-o="block">通行止め<span></span></button><div hidden><div id="blocks"></div><div class="row"><button class="small" id="addBlock">地図から登録</button></div></div></div>
         <div class="opt"><button data-o="cp">チェックポイント<span></span></button><div hidden><div class="seg" id="cp"></div><p class="hint">指定した距離ごとに設置し、通過時刻を記録します。</p></div></div>
-        <div class="opt"><button data-o="miss">ミスコースの通知<span></span></button><div hidden><div class="seg" id="miss"></div><p class="hint">通知のみ行います。復帰方向は案内しません。</p></div></div>
+        <div class="opt"><button data-o="miss">ミスコースの通知<span></span></button><div hidden><div class="seg" id="miss"></div></div></div>
       </div>
     </div>
     <div class="view v-find">
@@ -270,7 +269,6 @@ body.riding{background:#16181a;overflow:hidden}
       <div class="two"><button id="qHere">現在地</button><button id="qMap">地図で選ぶ</button></div>
       <p class="hint">住所、座標、GoogleマップのURLでも検索できます。</p>
       <div class="hits"></div>
-      <p class="hint">検索データ：国土地理院</p>
     </div>
     <div class="view v-result" id="result">
       <div class="head"><button class="back" data-back>‹ ルート設定</button><h1>作成結果</h1></div>
@@ -281,7 +279,6 @@ body.riding{background:#16181a;overflow:hidden}
       <label class="check"><input type="checkbox" id="pDbg"> 道路名を表示（デバッグ）</label>
       <div class="row"><button class="small" id="demo">デモ走行</button><button class="small" id="gpxout">GPXで書き出す</button></div>
       <details><summary>記号の見方</summary><div class="key" id="key"></div></details>
-      <p class="hint">自動作成したコマ図です。通行止め、一方通行、林道の通行可否は現地の標識を優先してください。</p>
     </div>
   </div>
   <input type="file" id="gpx" accept=".gpx,.xml,application/gpx+xml" hidden><input type="file" id="bk" accept=".json,application/json" hidden>
@@ -294,8 +291,8 @@ body.riding{background:#16181a;overflow:hidden}
   <div id="alert" role="alert" hidden></div>
   <div id="list"></div>
 </div>
-<dialog id="navd" aria-labelledby="navN"><h2 id="navN"></h2><div class="seg" id="navE"></div><p class="ph1">別のアプリで案内します。渋滞情報を反映したルートは、そのアプリで確認できます。</p><div class="pb"><a id="navG" target="_blank" rel="noopener">Googleマップ</a><a id="navA" target="_blank" rel="noopener">マップ（Apple）</a><button id="navX" style="grid-column:1/-1">閉じる</button></div></dialog>
-<dialog id="plc" aria-labelledby="plcN"><h2 id="plcN"></h2><div id="plcPh"></div><p class="ph1">写真：Wikimedia Commons（半径1km以内。別の場所の写真を含む場合があります）</p><div class="pb"><button id="plcSet"></button><a id="plcG" target="_blank" rel="noopener">Googleマップで開く</a><button id="plcX">閉じる</button></div></dialog>
+<dialog id="navd" aria-labelledby="navN"><h2 id="navN"></h2><div class="seg" id="navE"></div><div class="pb"><a id="navG" target="_blank" rel="noopener">Googleマップ</a><a id="navA" target="_blank" rel="noopener">マップ（Apple）</a><button id="navX" style="grid-column:1/-1">閉じる</button></div></dialog>
+<dialog id="plc" aria-labelledby="plcN"><h2 id="plcN"></h2><div id="plcPh"></div><p class="ph1">写真：Wikimedia Commons</p><div class="pb"><button id="plcSet"></button><a id="plcG" target="_blank" rel="noopener">Googleマップで開く</a><button id="plcX">閉じる</button></div></dialog>
 <dialog id="menu" aria-label="設定">
   <h3>距離</h3>
   <div class="g k"><button id="bM" aria-label="減らす">−</button><div id="mTot"></div><button id="bP" aria-label="増やす">＋</button></div>
@@ -579,7 +576,7 @@ function mapStyle(){ // OpenMapTiles の層に合わせた、道と地名を読�
   return{version:8,glyphs:'ofmf://{fontstack}/{range}',sources:{o:{type:'vector',tiles:['ofm://{z}/{x}/{y}'],minzoom:0,maxzoom:14,attribution:OFM}},layers:L};
 }
 const PAVED={sec:['#fff0a8','#b39a2e','#fff','#8d949e'],pri:['#ffd95e','#a98512','#eceef0','#7f8790'],trunk:['#ffb347','#a8620a','#e2e5e8','#727a83'],mw:['#6fa8e8','#2c5d99','#d3d8dd','#5f6770']};
-function mute(){const m=base&&base.getMaplibreMap&&base.getMaplibreMap(),d=document.body.classList.contains('dirtmode')?2:0;if(!m)return;try{for(const k in PAVED){m.setPaintProperty(k,'line-color',PAVED[k][d]);m.setPaintProperty(k+'-c','line-color',PAVED[k][d+1])}}catch{}} // ダートの作業中は舗装路を無彩色にする
+function mute(){const m=base&&base.getMaplibreMap&&base.getMaplibreMap(),d=document.body.classList.contains('dirtmode')?2:0;if(!m)return;try{for(const k in PAVED){m.setPaintProperty(k,'line-color',PAVED[k][d]);m.setPaintProperty(k+'-c','line-color',PAVED[k][d+1])}const e=document.body.classList.contains('edit')&&map.getZoom()>=13;m.setLayoutProperty('track','visibility',e?'none':'visible');m.setLayoutProperty('path','visibility',e&&$('#dotB').getAttribute('aria-pressed')==='true'?'none':'visible')}catch{}} // ダートの作業中は舗装路を無彩色にする
 function labelStyle(){const s=mapStyle();s.layers=s.layers.filter(l=>l.type==='symbol'&&l.id!=='one').map(l=>({...l,paint:{'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.8}}));return s} // 航空写真に重ねる地名と道路名
 const OFM='<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 /* 地図タイルと文字の保存。MAPC は手動で保存した分、TMPC は表示した分 */
@@ -607,12 +604,13 @@ async function baseMap(k){
 }
 $$('#layers button').forEach(b=>b.onclick=()=>map&&baseMap(b.dataset.m));
 if(window.L){
-  map=L.map('map',{zoomControl:false,zoomAnimation:false}).setView(S.start?S.start.p:[35.2,137.3],S.start?11:8);
+  map=L.map('map',{tapHold:'ontouchstart'in window&&!/Android/.test(navigator.userAgent),zoomControl:false,zoomAnimation:false}).setView(S.start?S.start.p:[35.2,137.3],S.start?11:8);
   baseMap(S.map||'std');
   if(window.ResizeObserver)new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('#map'));
   for(const k of['find','spot','dirt','route','block','pin','draft'])lay[k]=L.layerGroup().addTo(map);
   map.on('moveend',()=>{WAYS=WAYS.filter(w=>w.ls.some(l=>w.g.hasLayer(l)));for(const w of WAYS)drawWay(w,w.z===map.getZoom())});
   map.on('click',e=>pick&&pick.tap([e.latlng.lat,e.latlng.lng],e.containerPoint));
+  map.on('contextmenu',e=>{if(pick&&pick.hold){L.DomEvent.preventDefault(e.originalEvent);pick.hold([e.latlng.lat,e.latlng.lng],e.containerPoint)}});
   map.attributionControl.setPrefix('');
 }else $('#map').textContent='地図を読み込めません。保存済みのコマ図は使えます。';
 function drawPins(){if(!map)return;lay.pin.clearLayers();for(const[k,c,t]of[['start','#000','出発'],['dest','#0b4ea2','目的地']])if(S[k])L.circleMarker(S[k].f||S[k].p,{radius:9,color:'#fff',weight:3,fillColor:c,fillOpacity:1}).bindTooltip(t,{permanent:true,direction:'top',offset:[0,-8]}).addTo(lay.pin);S.via.forEach((v,i)=>L.marker(v.p,{interactive:false,icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],html:`<div class="vp">${i+1}</div>`})}).addTo(lay.pin))}
@@ -720,7 +718,7 @@ function adjust(c){ // c: 出発地の候補。確定するまで S.start は変
 }
 $('#sadj').onclick=()=>S.start&&adjust({...S.start});
 function startPick(t,p,btns){if(!map)return msg('地図を読み込めないため選べません。',true);pick=p;const n=$('#mapnote');document.body.classList.add('mapmode');$('#dock').hidden=false;n.scrollTop=0;n.querySelector('span').textContent=t;const d=n.querySelector('div');d.innerHTML='';$('#pickok').innerHTML='';for(const[x,f,c]of btns){if(c==='lab'){const e=document.createElement('p');e.className='lab';e.innerHTML=x;d.append(e);continue}const b=document.createElement('button');b.className='small '+(c||'');b.textContent=x;if(f)b.onclick=f;else b.disabled=true;(c==='ok'?$('#pickok'):d).append(b)}map.invalidateSize({pan:false})}
-function endPick(){pick=null;document.body.classList.remove('mapmode','pos','edit');$('#dock').hidden=$('#form').dataset.v==='find'&&$('#msg').hidden;if(map)map.invalidateSize();lay.draft&&lay.draft.clearLayers()}
+function endPick(){pick=null;document.body.classList.remove('mapmode','pos','edit');$('#dock').hidden=$('#form').dataset.v==='find'&&$('#msg').hidden;if(map)map.invalidateSize();mute();lay.draft&&lay.draft.clearLayers()}
 
 /* ダート */
 const SV={ok:['通行可','#1a7f37'],part:['条件付き','#9a6700'],ng:['通行不可','#cf1f1f'],'':['未調査','#6b4a2a']},sv=d=>d.log&&d.log.length?d.log[d.log.length-1].st:'',day=t=>new Date(t).toLocaleDateString('ja-JP');let form=null;
@@ -758,13 +756,19 @@ function mvt(buf){const u=new Uint8Array(buf),td=new TextDecoder(),O=[];let q=0;
   return O}
 function clip(l,e){const o=[];let c=null;for(let i=1;i<l.length;i++){let[a,b]=l[i-1],[x,y]=l[i],t0=0,t1=1;const dx=x-a,dy=y-b;let ok=true;for(const[p,r]of[[-dx,a],[dx,e-a],[-dy,b],[dy,e-b]]){if(!p){if(r<0)ok=false}else{const t=r/p;p<0?t0=Math.max(t0,t):t1=Math.min(t1,t)}}
   if(!ok||t0>=t1){c=null;continue}const A=[a+dx*t0,b+dy*t0],B=[a+dx*t1,b+dy*t1];if(!c||t0>0)o.push(c=[A]);c.push(B);if(t1<1)c=null}return o} // となりのタイルとの重なりを切り落とす
+/* 候補から除外した道路。形で覚え、タイルが更新されても照合できるようにする */
+let hides=store.get('hides',[]);const HX=new WeakMap();
+const hx=h=>{let x=HX.get(h);if(!x){const a=h.g.map(p=>p[0]),b=h.g.map(p=>p[1]),m=1e-4;x={c:cumul(h.g),b:[Math.min(...a)-m,Math.max(...a)+m,Math.min(...b)-m,Math.max(...b)+m]};HX.set(h,x)}return x};
+const hideOf=s=>{const Q=[.2,.5,.8].map(t=>at(s.p,s.cs,s.cs.at(-1)*t));return hides.filter(h=>{const{c,b}=hx(h);return Q.every(q=>q[0]>b[0]&&q[0]<b[1]&&q[1]>b[2]&&q[1]<b[3]&&proj(q,h.g,c).d<5)})};
+const saveH=()=>{const ok=store.set('hides',hides);for(const L of TC.values())for(const s of L)s.hd=hideOf(s).length>0;GR=null;return ok};
 const TC=new Map();
 async function dirtTile(x,y){const k=x+','+y;if(TC.has(k))return TC.get(k);const buf=await tileOf(14,x,y),N=2**14,ll=(a,b,e)=>[Math.atan(Math.sinh(Math.PI*(1-2*(y+b/e)/N)))/rad,(x+a/e)/N*360-180],L=[];
   if(buf.byteLength)for(const f of mvt(buf))for(const c of clip(f.l,f.ex)){const p=c.map(q=>ll(q[0],q[1],f.ex)),cs=cumul(p);if(cs.at(-1)>1)L.push({p,cs,un:f.un,no:f.no})}
-  if(!TC.has(k))TC.set(k,L);return TC.get(k)}
+  if(!TC.has(k)){for(const s of L)s.hd=hideOf(s).length>0;TC.set(k,L)}return TC.get(k)}
 /* 通行不可と私有地の区別。タイルでは区別できないため、OpenStreetMap の元の記録を Overpass API で調べる */
 const AXC=new Map();let axBad=0;
-async function axCell(x,y){const k=x+','+y;if(AXC.has(k))return AXC.get(k);const key=HOST+'_/ax/'+x+'/'+y,c=hasC?await caches.open(MAPC):null,h=c&&await c.match(key);let j=null,t=0;if(h){j=await h.json();t=j.t}
+const AXP=new Map();let axQ=Promise.resolve();function axCell(x,y){const k=x+','+y;if(AXC.has(k))return Promise.resolve(AXC.get(k));if(!AXP.has(k)){const p=axQ.then(()=>axGet(x,y)).finally(()=>AXP.delete(k));axQ=p.catch(()=>{});AXP.set(k,p)}return AXP.get(k)} // 公共サーバー: 同時に送らない
+async function axGet(x,y){const k=x+','+y;if(AXC.has(k))return AXC.get(k);const key=HOST+'_/ax/'+x+'/'+y,c=hasC?await caches.open(MAPC):null,h=c&&await c.match(key);let j=null,t=0;if(h){j=await h.json();t=j.t}
   if(!j||Date.now()-t>30*864e5&&navigator.onLine)try{if(Date.now()-axBad<60000)throw Error('wait');const N=2**12,la=v=>Math.atan(Math.sinh(Math.PI*(1-2*v/N)))/rad,lo=v=>v/N*360-180,ac=new AbortController(),w=setTimeout(()=>ac.abort(),25000);
     try{const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ac.signal,body:'data='+encodeURIComponent(`[out:json][timeout:20];way[highway][~"^(access|vehicle|motor_vehicle|motorcycle)$"~"^(no|private)$"](${la(y+1)},${lo(x)},${la(y)},${lo(x+1)});out tags geom;`)});if(!r.ok)throw Error('HTTP '+r.status);const q=await r.json();if(q.remark&&!q.elements.length)throw Error(q.remark);
       j={t:Date.now(),w:q.elements.filter(e=>e.geometry).map(e=>{const g=e.tags||{},v=g.motorcycle||g.motor_vehicle||g.vehicle||g.access;return{v:v==='private'?'pv':v==='no'?'no':'ok',g:e.geometry.map(p=>[+p.lat.toFixed(6),+p.lon.toFixed(6)])}})};if(c)await c.put(key,new Response(JSON.stringify(j))).catch(()=>{})}
@@ -773,10 +777,10 @@ async function axCell(x,y){const k=x+','+y;if(AXC.has(k))return AXC.get(k);const
   AXC.set(k,j.w);return j.w}
 function axMark(segs,W){let n=0;for(const s of segs){const T=s.cs[s.cs.length-1],f=[];for(const t of[.2,.5,.8]){const p=at(s.p,s.cs,T*t);let b=null;for(const w of W){if(p[0]<w.b[0]||p[0]>w.b[1]||p[1]<w.b[2]||p[1]>w.b[3])continue;const d=proj(p,w.g,w.c).d;if(d<8&&(!b||d<b.d))b={d,v:w.v}}if(b)f.push(b.v)}
     const v=f.includes('pv')?'pv':f.includes('no')?'no':f.includes('ok')?'ok':undefined;if(v&&v!==s.ax){s.ax=v;n++}}if(n)GR=null;return n}
-const ax=s=>s.ax==='pv'||s.ax==='no'?s.ax:s.ax==='ok'?'':s.no?'u':'',AXN={pv:'私有地',no:'通行不可の記録あり',u:'通行不可または私有地',q:''};
+const ax=s=>s.ax==='pv'||s.ax==='no'?s.ax:s.ax==='ok'?'':s.no?'u':'',AXN={pv:'私有地',no:'通行不可の記録あり',u:'進入制限あり',q:''};
 const same=(a,b)=>dist(a,b)<2.5;
 let GR=null; // ダートの道路網。タイルが増えたら作り直す
-function net(){if(GR&&GR.n===TC.size)return GR;const A=[...TC.values()].flat(),id=new Map(),V=[],E=[],key=p=>{const k=p[0].toFixed(6)+','+p[1].toFixed(6);if(!id.has(k)){id.set(k,V.length);V.push(p);E.push([])}return id.get(k)},link=(a,b,w,no)=>{if(a!==b){E[a].push([b,w,no]);E[b].push([a,w,no])}};
+function net(){if(GR&&GR.n===TC.size)return GR;const A=[...TC.values()].flat().filter(s=>!s.hd),id=new Map(),V=[],E=[],key=p=>{const k=p[0].toFixed(6)+','+p[1].toFixed(6);if(!id.has(k)){id.set(k,V.length);V.push(p);E.push([])}return id.get(k)},link=(a,b,w,no)=>{if(a!==b){E[a].push([b,w,no]);E[b].push([a,w,no])}};
   for(const s of A){s.k=s.p.map(key);if(ax(s)!=='pv')for(let i=1;i<s.k.length;i++)link(s.k[i-1],s.k[i],s.cs[i]-s.cs[i-1],ax(s));const a=s.p.map(p=>p[0]),b=s.p.map(p=>p[1]),m=5e-5;s.b=[Math.min(...a)-m,Math.max(...a)+m,Math.min(...b)-m,Math.max(...b)+m]}
   for(const s of A)if(ax(s)!=='pv')for(const i of[0,s.p.length-1]){const e=s.p[i];for(const t of A){if(t===s||ax(t)==='pv'||e[0]<t.b[0]||e[0]>t.b[1]||e[1]<t.b[2]||e[1]>t.b[3])continue;const x=proj(e,t.p,t.cs);if(x.d<3){const j=idxAt(t.cs,x.s);for(const q of[j,j+1])if(t.k[q]!=null)link(s.k[i],t.k[q],dist(e,t.p[q]),ax(t))}}}
   return GR={n:TC.size,A,V,E}}
@@ -788,11 +792,11 @@ function dirtPath(a,b){const g=net(),n=g.V.length,D=new Map([[n,0]]),B=new Map()
   return null}
 function chain(a,all){ // 端どうしがつながる続きを、分かれ道まで延ばす
   let p=[...a.p];const used=new Set([a]);for(let side=0;side<2;side++){for(;;){const e=p.at(-1),n=all.filter(s=>ax(s)===ax(a)&&(dist(s.p[0],e)<2.5||dist(s.p.at(-1),e)<2.5));const m=n.filter(s=>!used.has(s));if(m.length!==1||n.length>2)break;used.add(m[0]);p.push(...(dist(m[0].p[0],e)<2.5?m[0].p:[...m[0].p].reverse()).slice(1))}p.reverse()}
-  return p}
+  p.S=used;return p}
 $('#addDirt').onclick=()=>editor();$('#exAdd').onclick=()=>editor('ex');
 function editor(mode,from){if(!map)return msg('地図を読み込めないため作成できません。',true);const ex=mode==='ex';let sel=null;msg('');lay.draft.clearLayers();
-  let pts=[],straight=false,warn='',out=null,ver=0,all=[],info='',hint='',scan=0,list=false;document.body.classList.add('edit');const cv=L.canvas({padding:.3}),cache=new Map(),ck=(a,b)=>[...a.p,...b.p,straight].join(),
-    snapTo=(p,m)=>{let b=null;for(const s of all){const x=proj(p,s.p,s.cs);if(x.d<m&&(!b||x.d<b.d))b={d:x.d,s:x.s,g:s}}return b?{p:at(b.g.p,b.g.cs,b.s),g:b.g,s:b.s}:{p}},
+  let pts=[],straight=false,warn='',out=null,ver=0,all=[],info='',hint='',scan=0,list=false,raw=[],und=null,rt=0;const D=$('#dotB'),H=$('#hidB'),on=b=>b.getAttribute('aria-pressed')==='true';D.setAttribute('aria-pressed',false);D.textContent='点線を隠す';H.setAttribute('aria-pressed',false);document.body.classList.add('edit');const cv=L.canvas({padding:.3}),cache=new Map(),ck=(a,b)=>[...a.p,...b.p,straight].join(),
+    snapTo=(p,m,A=all)=>{let b=null;for(const s of A){const x=proj(p,s.p,s.cs);if(x.d<m&&(!b||x.d<b.d))b={d:x.d,s:x.s,g:s}}return b?{p:at(b.g.p,b.g.cs,b.s),g:b.g,s:b.s}:{p}},
     nm=i=>i===0?'始点':i===pts.length-1?'終点':'経由点'+(i+1-1);
   const draw=()=>{lay.draft.clearLayers();if(out)wayLine(out.p,lay.draft,{color:'#d4006a',weight:6});const P=[];pts.forEach((x,i)=>{const t=i===0?'始':i===pts.length-1?'終':String(i),m=P.find(y=>dist(y.q,x.p)<8);m?m.t+='・'+t:P.push({q:x.p,t})});
     for(const x of P){const w=Math.max(34,14+x.t.length*15);L.marker(x.q,{interactive:false,zIndexOffset:900,icon:L.divIcon({className:'',iconSize:[w,34],iconAnchor:[w/2,17],html:`<div class="pt2">${x.t}</div>`})}).addTo(lay.draft)}};
@@ -807,27 +811,36 @@ function editor(mode,from){if(!map)return msg('地図を読み込めないため
       R.forEach((x,i)=>{const y=cumul(x.p),l=y.at(-1),n=x.net?0:Math.min(3,Math.floor(l/1500));if(!i)via.push(x.p[0]);for(let j=1;j<=n;j++)via.push(at(x.p,y,l*j/(n+1)));via.push(x.p.at(-1))});
       out={p,T,st,no,turn,route:st||no||via.length>18?[]:via};info=`${kc(T)}km${turn?'、折り返しあり':''}`}
     catch(e){if(v!==ver)return;console.warn(e);info=e instanceof TypeError?'ルートを確認できませんでした。1つ戻して、再度指定してください':esc(e.message)}draw();menu()};
-  const COL={'':'#e06a00',no:'#cf1f1f',pv:'#7b3fb5',u:'#5f666e'},paintS=()=>{lay.find.clearLayers();
+  const COL={'':'#e06a00',q:'#0062ff',no:'#cf1f1f',pv:'#7b3fb5',u:'#5f666e'},ck2=s=>ax(s)||(s.un?'':'q'),paintS=()=>{lay.find.clearLayers();mute();all=raw.filter(s=>!s.hd&&(s.un||!on(D)));H.hidden=!hides.length;H.textContent=`除外した道路（${hides.length}）`;if(!hides.length)H.setAttribute('aria-pressed',false);
+    if(on(H))for(const s of raw)if(s.hd)for(const[color,weight]of[['#fff',8],['#111',5]])L.polyline(s.p,{renderer:cv,color,weight,dashArray:'1 9',lineCap:'round',interactive:false}).addTo(lay.find);
     for(const s of all)L.polyline(s.p,{renderer:cv,color:'#fff',weight:8,opacity:.9,interactive:false}).addTo(lay.find);
-    for(const s of all)L.polyline(s.p,{renderer:cv,color:COL[ax(s)],weight:5,interactive:false,...(s.un?{}:{dashArray:'9 6'})}).addTo(lay.find);};
-  const look=async()=>{const v=++scan;if(map.getZoom()<13){lay.find.clearLayers();all=[];hint='地図を拡大すると、ダートの候補を表示します';return menu()}
+    for(const s of all)L.polyline(s.p,{renderer:cv,color:COL[ck2(s)],weight:5,interactive:false,...(s.un?{}:{dashArray:'10 8',lineCap:'butt'})}).addTo(lay.find);};
+  const look=async()=>{const v=++scan;clearTimeout(rt);if(map.getZoom()<13){raw=[];paintS();hint='地図を拡大すると、ダートの候補を表示します';return menu()}
     const b=map.getBounds(),N=2**14,X=l=>Math.floor((l+180)/360*N),Y=l=>Math.floor((1-Math.asinh(Math.tan(l*rad))/Math.PI)/2*N),J=[];for(let x=X(b.getWest());x<=X(b.getEast());x++)for(let y=Y(b.getNorth());y<=Y(b.getSouth());y++)J.push([x,y]);if(J.length>100)return;
     if(J.some(j=>!TC.has(j.join()))){hint='ダートを検索しています';menu()}let bad=0;const q=[...J],run=async()=>{for(let j;j=q.pop();)await dirtTile(...j).catch(()=>bad++)};await Promise.all([1,2,3,4,5,6].map(run));if(v!==scan||!pick)return;
-    all=J.flatMap(j=>TC.get(j.join())||[]);paintS();
-    hint=bad?'一部の地図を読み込めませんでした。地図を動かすと再読み込みします':all.length?'':'この範囲にダートの記録はありません。一般の道路も指定できます';menu();
-    if(!all.length)return;const C=new Map(J.map(([x,y])=>[(x>>2)+','+(y>>2),[x>>2,y>>2]]));let miss=false;const W=(await Promise.all([...C.values()].map(c=>axCell(...c).catch(()=>{miss=true;return[]})))).flat();if(v!==scan||!pick)return;
-    const n=axMark(all,W);if(miss&&all.some(s=>ax(s)==='u')&&!hint)hint='通行不可と私有地を区別できませんでした。灰色の道路は、私有地の可能性があります';if(n){paintS();cache.clear();const k=pts.length;pts=pts.filter(x=>!x.g||ax(x.g)!=='pv');if(k!==pts.length)hint='私有地にある点を外しました';if(pts.length)return calc()}menu()};
-  const end=()=>{ver++;const c=map.getCenter(),z=map.getZoom();setTimeout(()=>{map.invalidateSize({pan:false});map.setView(c,z,{animate:false})});scan++;map.off('moveend',look);lay.find.clearLayers();$('#mapnote span').onclick=null;endPick()};
-  const tap=(p,c)=>{const g=map.containerPointToLatLng([c.x+22,c.y]);const x=snapTo(p,dist(p,[g.lat,g.lng]));if(x.g&&ax(x.g)==='pv'){warn='私有地の道路は指定できません';return menu()}warn='';if(ex){if(x.g){const l=chain(x.g,net().A);sel={p:l[0],shape:l,len:cumul(l).at(-1),ax:ax(x.g),un:x.g.un}}else sel={p};drawSel();return menu()}pts.push(x);calc()};
+    raw=J.flatMap(j=>TC.get(j.join())||[]);paintS();
+    hint=bad?'地図を読み込めません。通信状態を確認してください':raw.length?'':'この範囲にダートの記録はありません。一般の道路も指定できます';menu();
+    if(bad)rt=setTimeout(()=>pick&&v===scan&&look(),8000);
+    for(const c of new Map(J.map(([x,y])=>[(x>>2)+','+(y>>2),[x>>2,y>>2]])).values()){if(!raw.length)return;let W;try{W=await axCell(...c)}catch{if(v===scan&&!bad)rt=setTimeout(()=>pick&&v===scan&&look(),61000);return}
+      if(v!==scan||!pick)return;if(axMark(raw,W)){paintS();drop(x=>ax(x.g)==='pv','私有地にある点を外しました')}}};
+  const drop=(f,t)=>{cache.clear();const k=pts.length;pts=pts.filter(x=>!x.g||!f(x));if(k!==pts.length)hint=t;if(sel&&sel.g&&f(sel)){sel=null;drawSel()}pts.length||k?calc():menu()};
+  const hold=(p,c)=>{const g=map.containerPointToLatLng([c.x+22,c.y]),m=dist(p,[g.lat,g.lng]),y=on(H)&&snapTo(p,m,raw.filter(s=>s.hd)),x=snapTo(p,m);warn='';
+    if(y&&y.g){const o=new Set(hideOf(y.g));hides=hides.filter(h=>!o.has(h));und=null;saveH();paintS();return drop(()=>false)}
+    if(!x.g)return;const l=chain(x.g,net().A.filter(s=>s.un===x.g.un)),h={g:thin(l,8).map(q=>[+q[0].toFixed(5),+q[1].toFixed(5)]),t:Date.now()};hides.push(h);if(!saveH()){hides.pop();saveH();warn='保存できませんでした。端末の空き容量を確認してください';return menu()}
+    for(const s of l.S)s.hd=true;und=h;paintS();drop(x=>x.g.hd,'除外した道路の点を外しました')};
+  const undo1=()=>{hides=hides.filter(h=>h!==und);und=null;saveH();paintS();drop(()=>false)};
+  D.onclick=()=>{const v=!on(D);D.setAttribute('aria-pressed',v);D.textContent=v?'点線を表示':'点線を隠す';paintS();menu()};H.onclick=()=>{H.setAttribute('aria-pressed',!on(H));paintS();menu()};
+  const end=()=>{ver++;const c=map.getCenter(),z=map.getZoom();setTimeout(()=>{map.invalidateSize({pan:false});map.setView(c,z,{animate:false})});scan++;clearTimeout(rt);map.off('moveend',look);lay.find.clearLayers();$('#mapnote span').onclick=null;endPick()};
+  const tap=(p,c)=>{const g=map.containerPointToLatLng([c.x+22,c.y]);const x=snapTo(p,dist(p,[g.lat,g.lng]));if(x.g&&ax(x.g)==='pv'){warn='私有地の道路は指定できません';return menu()}warn='';und=null;if(ex){if(x.g){const l=chain(x.g,net().A);sel={p:l[0],shape:l,len:cumul(l).at(-1),ax:ax(x.g),un:x.g.un,g:x.g}}else sel={p};drawSel();return menu()}pts.push(x);calc()};
   const drawSel=()=>{lay.draft.clearLayers();if(!sel)return;if(sel.shape){wayLine(sel.shape,lay.draft,{color:'#00707c',weight:7});[sel.shape[0],sel.shape.at(-1)].forEach((q,i)=>L.marker(q,{interactive:false,zIndexOffset:900,icon:exIcon('AB'[i])}).addTo(lay.draft))}else L.marker(sel.p,{interactive:false,zIndexOffset:900,icon:exIcon('?')}).addTo(lay.draft)};
   const saveEx=()=>{const x=sel,n='未発見'+(spots.length+1),nm=prompt('候補の名称',n);if(nm===null)return;const sh=x.shape&&thin(x.shape,3).map(f6);end();spots.push({id:Date.now(),name:(nm.trim()||n).slice(0,30),p:f6(x.p),t:Date.now(),...(sh?{shape:sh,len:cumul(sh).at(-1),ax:x.ax,un:!!x.un}:{})});saveX();msg('未発見ダートとして登録しました。')};
   const save=()=>{const o=out,v=pts.slice(1,-1).map(x=>x.p.map(y=>+y.toFixed(6)));end();addD(o.p,o.route,!o.route.length,from&&from.name,{no:!!o.no,ax:o.no,turn:o.turn,via:v});if(from){spots=spots.filter(x=>x.id!==from.id);saveX();form=dirts.length-1;drawDirts()}};
   const menu=()=>{const y=$('#mapnote').scrollTop,n=pts.length,one=n===1&&pts[0].g;
-    if(ex)startPick('',{tap},[[sel?'未発見ダートに登録':'候補を選択',sel?saveEx:null,'ok'],['現在地を表示',async e=>{const b=e.target;b.disabled=true;try{const h=await here();warn='';map.setView(h,15,{animate:false})}catch(x){warn=x.message}menu()}],...(sel?[['選択を解除',()=>{sel=null;drawSel();menu()}]]:[]),['やめる',()=>{end();drawDirts()}]]);
-    else startPick('',{tap},[[out?`このコースを登録（${kc(out.T)}km）`:n?'終点を指定':'始点を指定',out?save:null,'ok'],...(one?[['分岐までの両端を指定',()=>{const l=chain(pts[0].g,net().A),q=dist(l[0],pts[0].p)<=dist(l.at(-1),pts[0].p)?l:[...l].reverse(),f=p=>{let b=null;for(const s of net().A){const x=proj(p,s.p,s.cs);if(!b||x.d<b.d)b={d:x.d,s:x.s,g:s}}return{p:at(b.g.p,b.g.cs,b.s),g:b.g,s:b.s}};pts=[f(q[0]),f(q.at(-1))];calc()}]]:[]),
+    if(ex)startPick('',{tap,hold},[[sel?'未発見ダートに登録':'候補を選択',sel?saveEx:null,'ok'],...(und?[['除外を取り消す',undo1]]:[]),['現在地を表示',async e=>{const b=e.target;b.disabled=true;try{const h=await here();warn='';map.setView(h,15,{animate:false})}catch(x){warn=x.message}menu()}],...(sel?[['選択を解除',()=>{sel=null;drawSel();menu()}]]:[]),['やめる',()=>{end();drawDirts()}]]);
+    else startPick('',{tap,hold},[[out?`このコースを登録（${kc(out.T)}km）`:n?'終点を指定':'始点を指定',out?save:null,'ok'],...(und?[['除外を取り消す',undo1]]:[]),...(one?[['分岐までの両端を指定',()=>{const l=chain(pts[0].g,net().A),q=dist(l[0],pts[0].p)<=dist(l.at(-1),pts[0].p)?l:[...l].reverse(),f=p=>{let b=null;for(const s of net().A){const x=proj(p,s.p,s.cs);if(!b||x.d<b.d)b={d:x.d,s:x.s,g:s}}return{p:at(b.g.p,b.g.cs,b.s),g:b.g,s:b.s}};pts=[f(q[0]),f(q.at(-1))];calc()}]]:[]),
       ...(n>1&&dist(pts[0].p,pts[n-1].p)>8?[['始点まで折り返す',()=>{pts=[...pts,...pts.slice(0,-1).reverse()];calc()}]]:[]),...(n?[['1つ戻す',()=>{pts.pop();warn='';calc()}]]:[]),...(n>1?[[list?'点の一覧を閉じる':'点の一覧',()=>{list=!list;menu()}]]:[]),...(n>1?[[straight?'道路に沿わせる':'直線で結ぶ',()=>{straight=!straight;calc()}]]:[]),['やめる',()=>{end();drawDirts()}]]);
-    const say=warn||(ex?sel?sel.shape?`${kc(sel.len)}km、${AXN[sel.ax]||(sel.un?'未舗装の記録あり':'路面の記録なし')}`:'地図に記録のない地点':'候補の道路、または気になる地点をタップしてください':info&&!out?info:out?`${kc(out.T)}km${out.turn?'、折り返しあり':''}`:n===0?'始点をタップしてください':'経由点または終点をタップしてください'),sub=[ex&&sel&&sel.ax?'現地の表示を確認し、進入できない場合は引き返してください':'',out&&out.st&&!straight?'道路がつながっていない区間は直線です':'',out&&out.no?(out.no==='no'?'通行不可の記録がある区間を含みます':'通行不可または私有地の区間を含みます'):'',hint].filter(Boolean).join('。');
-    $('#mapnote span').innerHTML=`<b class="${warn?'ngt':''}">${say}</b>${sub?`<small class="sb">${sub}</small>`:''}<small class="lg2"><em><i style="background:${COL['']}"></i>未舗装</em><em><i style="background:repeating-linear-gradient(90deg,${COL['']} 0 6px,#fff 6px 10px)"></i>路面の記録なし</em><em><i style="background:${COL.no}"></i>通行不可</em><em><i style="background:${COL.pv}"></i>私有地</em><em><i style="background:${COL.u}"></i>区別不明</em></small>${list&&n?`<div class="pl">${pts.map((x,i)=>`<div><i>${i===0?'始':i===n-1&&n>1?'終':i}</i><span>${i===0?'始点':i===n-1?'終点':'経由点'+i}<small>${x.g?AXN[ax(x.g)]||(x.g.un?'未舗装':'林道、農道（路面の記録なし）'):'一般の道路'}</small></span><button data-rm="${i}" aria-label="${nm(i)}を削除">✕</button></div>`).join('')}</div>`:''}`;
+    const say=warn||(ex?sel?sel.shape?`${kc(sel.len)}km、${AXN[sel.ax]||(sel.un?'未舗装の記録あり':'路面の記録なし')}`:'地図に記録のない地点':'候補の道路、または気になる地点をタップしてください':info&&!out?info:out?`${kc(out.T)}km${out.turn?'、折り返しあり':''}`:n===0?'始点をタップしてください':'経由点または終点をタップしてください'),sub=[out&&out.no?(out.no==='no'?'通行不可の記録がある区間を含みます':'進入制限のある区間を含みます'):'',hint].filter(Boolean).join('。');
+    $('#mapnote span').innerHTML=`<b class="${warn?'ngt':''}">${say}</b>${sub?`<small class="sb">${sub}</small>`:''}<small class="lg2">${[['','未舗装'],['q','路面の記録なし'],['no','通行不可'],['pv','私有地'],['u','進入制限あり']].filter(([k])=>all.some(s=>ck2(s)===k)).map(([k,t])=>`<em><i style="background:${k==='q'?`repeating-linear-gradient(90deg,${COL.q} 0 6px,#fff 6px 10px)`:COL[k]}"></i>${t}</em>`).join('')}${on(H)?'<em>黒の点線を長押しで候補に戻す</em>':all.length?'<em>長押しで候補から除外</em>':''}</small>${list&&n?`<div class="pl">${pts.map((x,i)=>`<div><i>${i===0?'始':i===n-1&&n>1?'終':i}</i><span>${i===0?'始点':i===n-1?'終点':'経由点'+i}<small>${x.g?AXN[ax(x.g)]||(x.g.un?'未舗装':'林道、農道（路面の記録なし）'):'一般の道路'}</small></span><button data-rm="${i}" aria-label="${nm(i)}を削除">✕</button></div>`).join('')}</div>`:''}`;
     document.body.style.setProperty('--ph',$('#panel').offsetHeight+12+'px');
     $('#mapnote span').onclick=e=>{const k=e.target.dataset.rm;if(k!=null){pts.splice(+k,1);warn='';calc()}};$('#mapnote').scrollTop=y};
   {const c=from?from.p:map.getCenter(),z=from?16:map.getZoom();menu();map.setView(c,z,{animate:false})}map.on('moveend',look);look();
@@ -874,9 +887,9 @@ $('#gpx').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   const p=n.map(q=>[+q.getAttribute('lat'),+q.getAttribute('lon')]).filter(q=>q.every(isFinite));if(p.length<2)return msg('このGPXには軌跡がありません。トラックを含むGPXを選択してください。',true);
   addD(p,[],true,f.name.replace(/\.\w+$/,''));if(map)map.fitBounds(p,{padding:[30,30]})};
 function dl(name,type,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('#bkOut').onclick=()=>dirts.length||spots.length?dl('dirt-backup.json','application/json',JSON.stringify({v:2,dirts,spots})):msg('登録済みのダートがありません。',true);
+$('#bkOut').onclick=()=>dirts.length||spots.length||hides.length?dl('dirt-backup.json','application/json',JSON.stringify({v:2,dirts,spots,hides})):msg('登録済みのダートがありません。',true);
 $('#bkIn').onclick=()=>$('#bk').click();
-$('#bk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const J=JSON.parse(await f.text()),j=Array.isArray(J)?J:J.dirts||[],pt=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);const ok=j.filter(d=>d&&Array.isArray(d.shape)&&d.shape.length>1&&d.shape.every(pt)).map(d=>({name:String(d.name).slice(0,30),pts:(d.pts||[]).filter(pt),shape:d.shape,len:cumul(d.shape).at(-1),straight:!!d.straight||(d.pts||[]).length<2,on:!!d.on,oneway:!!d.oneway,...(d.no?{no:true,ax:d.ax==='no'?'no':'u'}:{}),...(d.turn?{turn:true}:{}),...(Array.isArray(d.via)?{via:d.via.filter(pt)}:{}),...(Array.isArray(d.log)?{log:d.log.filter(x=>x&&['ok','part','ng'].includes(x.st)&&Number.isFinite(x.t)).map(x=>({st:x.st,t:x.t,memo:String(x.memo||'').slice(0,300)}))}:{})}));const sp=(Array.isArray(J.spots)?J.spots:[]).filter(x=>x&&pt(x.p)&&Number.isFinite(x.id)&&!spots.some(y=>y.id===x.id)).map(x=>{const g=Array.isArray(x.shape)&&x.shape.length>1&&x.shape.every(pt);return{id:x.id,name:String(x.name).slice(0,30),p:x.p,t:+x.t||Date.now(),...(g?{shape:x.shape,len:cumul(x.shape).at(-1),ax:['no','u'].includes(x.ax)?x.ax:'',un:!!x.un}:{})}});if(!ok.length&&!sp.length)throw 0;if(sp.length){spots.push(...sp);saveX()}const have=new Set(dirts.map(d=>JSON.stringify(d.shape)));dirts.push(...ok.filter(d=>!have.has(JSON.stringify(d.shape))));saveD();msg('ダートを復元しました')}catch{msg('このファイルは復元できません。このアプリのバックアップを選択してください。',true)}};
+$('#bk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const J=JSON.parse(await f.text()),j=Array.isArray(J)?J:J.dirts||[],pt=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);const ok=j.filter(d=>d&&Array.isArray(d.shape)&&d.shape.length>1&&d.shape.every(pt)).map(d=>({name:String(d.name).slice(0,30),pts:(d.pts||[]).filter(pt),shape:d.shape,len:cumul(d.shape).at(-1),straight:!!d.straight||(d.pts||[]).length<2,on:!!d.on,oneway:!!d.oneway,...(d.no?{no:true,ax:d.ax==='no'?'no':'u'}:{}),...(d.turn?{turn:true}:{}),...(Array.isArray(d.via)?{via:d.via.filter(pt)}:{}),...(Array.isArray(d.log)?{log:d.log.filter(x=>x&&['ok','part','ng'].includes(x.st)&&Number.isFinite(x.t)).map(x=>({st:x.st,t:x.t,memo:String(x.memo||'').slice(0,300)}))}:{})}));const sp=(Array.isArray(J.spots)?J.spots:[]).filter(x=>x&&pt(x.p)&&Number.isFinite(x.id)&&!spots.some(y=>y.id===x.id)).map(x=>{const g=Array.isArray(x.shape)&&x.shape.length>1&&x.shape.every(pt);return{id:x.id,name:String(x.name).slice(0,30),p:x.p,t:+x.t||Date.now(),...(g?{shape:x.shape,len:cumul(x.shape).at(-1),ax:['no','u'].includes(x.ax)?x.ax:'',un:!!x.un}:{})}});const hd=(Array.isArray(J.hides)?J.hides:[]).filter(h=>h&&Array.isArray(h.g)&&h.g.length>1&&h.g.every(pt)&&!hides.some(y=>y.t===h.t)).map(h=>({g:h.g,t:+h.t||0}));if(!ok.length&&!sp.length&&!hd.length)throw 0;if(hd.length){hides.push(...hd);saveH()}if(sp.length){spots.push(...sp);saveX()}const have=new Set(dirts.map(d=>JSON.stringify(d.shape)));dirts.push(...ok.filter(d=>!have.has(JSON.stringify(d.shape))));saveD();msg('ダートを復元しました')}catch{msg('このファイルは復元できません。このアプリのバックアップを選択してください。',true)}};
 
 $('#make').onclick=async()=>{msg('');
   if(!S.start)return openFind('start');if(!S.dest)return openFind('dest');
@@ -1073,7 +1086,7 @@ async function reroute(far){
 $('#xNow').onclick=()=>reroute(false);$('#xNext').onclick=()=>reroute(true);
 $('#xUndo').onclick=()=>{if(!undo)return;const u=undo,i=blocks.indexOf(u.b);if(i>=0){blocks.splice(i,1);saveB()}undo=null;restart(u.r);$('#xMsg').textContent='再作成前のコマ図に戻し、通行止めの登録を取り消しました。'};
 $('#ridebtn').onclick=()=>ride(false);$('#demo').onclick=()=>ride(true);
-{const i=$('#icoimg'),m=$('#icomsg');i.onload=()=>{if(!i.dataset.f)m.textContent='ホーム画面用のアイコンを読み込めています'};i.onerror=()=>{if(i.dataset.f)return;i.dataset.f=1;m.textContent='apple-touch-icon.png が同じ場所に見つかりません。内蔵の画像で代用しています';i.src=ICON;$('link[rel=apple-touch-icon]').href=ICON};i.src=$('link[rel=apple-touch-icon]').getAttribute('href')}
+{const i=$('#icoimg'),l=$('link[rel=apple-touch-icon]');i.onerror=()=>{i.onerror=null;l.href=ICON};i.src=l.getAttribute('href')}
 /* ---------- 圏外での利用 ---------- */
 const TX=(lo,z)=>Math.floor((lo+180)/360*2**z),TY=(la,z)=>Math.floor((1-Math.asinh(Math.tan(la*rad))/Math.PI)/2*2**z);
 function parents(T){const o=new Map();for(const[x,y]of T)for(let z=14,a=x,b=y;z>=5;z--,a>>=1,b>>=1)o.set(z+'/'+a+'/'+b,[z,a,b]);return[...o.values()]}
@@ -1083,17 +1096,17 @@ async function saveMap(T,btn){
   try{await Promise.all(F.map(([g])=>fontOf('Noto Sans Bold',g,true).catch(()=>{})));const q=[...L],run=async()=>{for(let t;t=q.pop();){await tileOf(...t,true).catch(e=>{bad++;if(e.name==='QuotaExceededError')q.length=0});btn.textContent=`保存しています（${++n}/${L.length}）`}};
     await Promise.all([1,2,3,4,5,6].map(run));for(const c of new Set(T.map(([x,y])=>(x>>2)+','+(y>>2))))await axCell(...c.split(',').map(Number)).catch(()=>{});msg(bad?`地図の一部（${bad}枚）を保存できませんでした。通信状態を確認し、再度お試しください。`:'地図を保存しました。圏外でも、この範囲の地図を表示できます。',bad>0)}
   finally{btn.disabled=false;btn.textContent=name;mapStat()}}
-async function mapStat(){if(!hasC)return;const k=await(await caches.open(MAPC)).keys(),n=k.filter(x=>!/\/_\/(f|ax)\//.test(x.url)).length;$('#mapst').textContent=n?`保存した地図：${n}枚`:'保存した地図はありません。ダート登録の画面か、コマ図の作成結果から保存できます。';$('#mapDel').hidden=!n}
+async function mapStat(){if(!hasC)return;const k=await(await caches.open(MAPC)).keys(),n=k.filter(x=>!/\/_\/(f|ax)\//.test(x.url)).length;$('#mapst').textContent=n?`保存した地図：${n}枚`:'保存した地図：なし';$('#mapDel').hidden=!n}
 $('#mapDel').onclick=async e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='削除を確定';return}await caches.delete(MAPC);delete b.dataset.ok;b.textContent='保存した地図を削除';mapStat()};
 $('#mapArea').onclick=e=>{if(!map)return;const b=map.getBounds(),T=[];for(let x=TX(b.getWest(),14);x<=TX(b.getEast(),14);x++)for(let y=TY(b.getNorth(),14);y<=TY(b.getSouth(),14);y++)T.push([x,y]);if(T.length>300)return msg('範囲が広すぎます。地図を拡大してから保存してください。',true);saveMap(T,e.target)};
 $('#mapRoute').onclick=e=>{const c=cumul(cur.pts),o=new Map();for(let d=0;d<=c.at(-1);d+=200){const p=at(cur.pts,c,d);for(const h of[null,0,90,180,270]){const q=h==null?p:move(p,h,600),x=TX(q[1],14),y=TY(q[0],14);o.set(x+','+y,[x,y])}}saveMap([...o.values()],e.target)};
 async function offline(){const X=$('#offst'),set=(t,c)=>{X.textContent=t;X.className=c||''};
-  if(!hasC||!('serviceWorker'in navigator))return set('圏外での起動：このブラウザーでは利用できません','ng');
+  if(!hasC||!('serviceWorker'in navigator))return set('圏外での起動：利用できません','ng');
   const c=await caches.open(APPC),base=new URL('./',location.href).href,U=[...$$('link[rel=stylesheet][href^=http],script[src^=http]')].map(e=>e.href||e.src).filter(u=>/cdnjs|jsdelivr/.test(u)).concat(CDN+'maplibre-gl@5.24.2/dist/maplibre-gl.css',CDN+'maplibre-gl@5.24.2/dist/maplibre-gl.js',CDN+'@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js');
   const need=async()=>{for(const u of[base,...U])if(!await c.match(u))return false;return true};
   if(!await need())set('圏外での起動：準備しています');
   let sw=true;try{await navigator.serviceWorker.register('sw.js')}catch(e){console.warn(e);sw=!!await navigator.serviceWorker.getRegistration().catch(()=>null)}
-  if(!sw)return set('圏外での起動：sw.js を読み込めないため利用できません','ng');
+  if(!sw)return set('圏外での起動：利用できません','ng');
   for(const u of new Set(U))if(!await c.match(u))await c.add(new Request(u,{mode:'cors'})).catch(()=>{});
   if(!await c.match(base))await c.add(new Request(base,{cache:'no-cache'})).catch(()=>{});
   const ic=new URL('apple-touch-icon.png',base).href;if(!await c.match(ic))await c.add(ic).catch(()=>{});
