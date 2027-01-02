@@ -29,7 +29,7 @@ button:disabled{opacity:.4}
 .go{background:var(--blue);color:var(--paper);border-color:var(--blue);width:100%;min-height:54px;font-size:18px}
 [hidden]{display:none!important}
 /* 計画 */
-#plan{--acc:#0b4ea2;--bg2:#f1f3f5;--ln:#d9dde1;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 var(--sar) 0 var(--sal);background:#fff;color:#111}
+#plan{position:relative;--acc:#0b4ea2;--bg2:#f1f3f5;--ln:#d9dde1;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 var(--sar) 0 var(--sal);background:#fff;color:#111}
 #plan button{border:0;border-radius:12px;background:var(--bg2);color:#111}
 #mapbox{position:relative;flex:0 0 34%;min-height:150px}
 #map{height:100%;background:#e6e9ec;z-index:0}
@@ -99,16 +99,25 @@ body.mapmode #dock{border:0;padding-top:0}
 .rno{width:44px;height:44px;border-radius:50%;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #111;font:700 22px/38px system-ui,sans-serif;text-align:center;box-sizing:border-box}
 #plan #mapnote .rd{flex:1 1 100%;min-height:64px;white-space:pre-line;line-height:1.35;text-align:left;font-size:17px;font-weight:700;color:#fff;padding:6px 18px}#plan #mapnote .rd0{background:#0b4ea2}#plan #mapnote .rd1{background:#c2410c}#plan #mapnote .rd2{background:#7b3fb5}#plan #mapnote .rd3{background:#00756f}
 .stp{display:flex;gap:6px;list-style:none;margin:0 0 10px;padding:0;font-size:13px;line-height:1.3;font-weight:600;color:#6b747d}.stp li{flex:1;border-top:4px solid #d9dde1;padding-top:5px}.stp .past{border-color:#7fa3d3}.stp .now{border-color:#0b4ea2;color:#0b4ea2}
-#tabs{display:flex;gap:4px;background:#dfe3e7;border-radius:12px;padding:4px;margin:0 0 12px}#plan #tabs button{flex:1;min-height:46px;padding:4px 6px;background:none;border-radius:9px;font-size:16px;font-weight:700;color:#4a535c}#plan #tabs button[aria-selected=true]{background:#fff;color:#0b4ea2;box-shadow:0 1px 3px #0003}#tabs button:disabled{opacity:.5}
-#form:not([data-v=cond]):not([data-v=dirt]) #tabs{display:none}#form[data-v=dirt] .v-dirt{display:block}
+#home{position:absolute;inset:0;z-index:20;background:#fff;overflow-y:auto;scrollbar-width:none;padding:calc(16px + var(--sat)) calc(20px + var(--sar)) calc(16px + var(--sab)) calc(20px + var(--sal));display:flex;flex-direction:column;gap:14px}#home::-webkit-scrollbar{display:none}
+#plan #home h1{font-size:26px;margin:0;line-height:1.3}#home .fns{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1 0 auto}
+#plan #home .fn{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:4px;min-height:170px;padding:18px 20px;border-radius:18px;color:#fff;background:#0b4ea2}#plan #home .fn.d{background:#8a4700}
+.fn svg{width:min(46%,150px);height:auto;flex:0 1 auto;margin:0 0 auto}.fn b{font-size:24px;line-height:1.3;margin-top:12px}.fn small{font-size:15px;line-height:1.5;font-weight:500}
+#plan #home #openPrev{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;padding:8px 20px;border-radius:14px;font-size:17px;flex:none}#openPrev{white-space:nowrap}#openPrev small{min-width:0;overflow:hidden;text-overflow:ellipsis;margin-left:auto;font-size:15px;font-weight:500;color:#4a535c;text-align:right}
+#home .about{flex:none}
+#form[data-v=dirt] .v-dirt{display:block}
 .di{border-radius:14px;background:var(--bg2);padding:10px 14px 12px;margin-bottom:8px}.di b{font-size:17px}.di p{margin:0 0 8px;font-size:14px;color:#5a6470;line-height:1.5}.di .row{margin:0}#plan .di .small{flex:1 1 auto}
 #cross{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;pointer-events:none;z-index:5;display:none}body.pos #cross{display:block}
 .about summary{font-size:15px;color:#5a6470}
 @media (orientation:landscape){#plan{flex-direction:row}#mapbox,body.mapmode #mapbox{flex:0 0 46%;height:100%}#panel{height:100%;min-width:0}
-.duo #form .head,.duo #tabs,.duo #form .route,.duo #form #q,.duo #form .two{margin-right:84px}.duo #form .v-result .cand:first-child{width:calc(100% - 84px)}.duo #mapnote{padding-right:96px}}
+.duo #form .head,.duo #form .route,.duo #form #q,.duo #form .two{margin-right:84px}.duo #form .v-result .cand:first-child{width:calc(100% - 84px)}.duo #mapnote{padding-right:96px}}
 @media (orientation:landscape) and (min-height:500px){#form,#mapnote{padding-top:16px}}
-@media (orientation:portrait) and (max-height:720px){body:not(.mapmode) #mapbox{flex-basis:23%;min-height:112px}body:not(.mapmode) #mapbox:has(+#panel>#form[data-v=find]){display:none}body:not(.dirtmode):not(.mapmode) #layers{display:none}body.dirtmode #mapbox{flex-basis:38%!important}#tabs{margin-bottom:8px}#plan .opt>button{min-height:48px}#plan .place{min-height:58px;padding-top:5px;padding-bottom:5px}.opts{margin-top:10px}#plan .cta{min-height:54px}
+@media (orientation:portrait) and (max-height:720px){body:not(.mapmode) #mapbox{flex-basis:23%;min-height:112px}body:not(.mapmode) #mapbox:has(+#panel>#form[data-v=find]){display:none}body:not(.dirtmode):not(.mapmode) #layers{display:none}body.dirtmode #mapbox{flex-basis:38%!important}#form .head{margin-bottom:8px}#plan #home h1{font-size:22px}#home{gap:10px}#plan .opt>button{min-height:48px}#plan .place{min-height:58px;padding-top:5px;padding-bottom:5px}.opts{margin-top:10px}#plan .cta{min-height:54px}
 .duo #form[data-v=find] .head{margin-right:84px;min-height:92px}}
+@media (orientation:portrait){#home .fns{grid-template-columns:1fr}.duo #home h1{min-height:84px;padding-top:6px}}
+@media (orientation:portrait) and (max-height:720px){#plan #home .fn{min-height:120px;position:relative;padding:14px 18px}.fn svg{position:absolute;right:16px;top:14px;width:84px;margin:0}.fn b{margin-top:0;padding-right:96px}}
+@media (orientation:landscape){.duo #home h1{min-height:84px;padding-top:6px}}
+@media (orientation:landscape) and (max-height:480px){#plan #home .fn{min-height:120px;padding:12px 16px;position:relative}.fn svg{position:absolute;right:16px;top:14px;width:84px;margin:0}.fn b{margin-top:0;padding-right:96px}#home{gap:10px;padding-top:10px}#plan #home h1{font-size:20px}#plan #home #openPrev{min-height:50px}}
 @media (max-height:480px){#plan .opt>button{min-height:46px}#plan .cta{min-height:50px}#plan .place{min-height:54px;padding-top:4px;padding-bottom:4px}#plan h1{font-size:17px;margin-bottom:6px}#mapnote>div{margin-top:8px}}
 /* コマ表 */
 .koma{display:grid;grid-template-columns:30% 42% 28%;border-bottom:2px solid var(--line);min-height:124px;background:var(--paper)}
@@ -198,17 +207,28 @@ body.riding{background:#16181a;overflow:hidden}
 </head>
 <body>
 <main id="plan">
+  <div id="home">
+    <h1>トップ</h1>
+    <div class="fns">
+      <button class="fn" data-go="cond"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" rx="8" fill="#fff"/><path d="M60 48L30 24M60 48V16" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 76V48L88 32" stroke="#0a1fe0" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M103 23L83 25L93 42Z" fill="#0a1fe0"/><circle cx="60" cy="76" r="6" fill="#111"/></svg><b>コマ図ナビ</b><small>出発地と目的地からコマ図を作成し、走行します</small></button>
+      <button class="fn d" data-go="dirt"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" rx="8" fill="#fff"/><path d="M18 74C40 74 30 50 54 48S74 24 100 18" stroke="#c96a12" stroke-width="9" fill="none" stroke-dasharray="13 7"/><circle cx="18" cy="74" r="8" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="100" cy="18" r="9" fill="#111"/></svg><b>ダート登録</b><small id="dcount"></small></button>
+    </div>
+    <button id="openPrev">前回のコマ図を開く<small></small></button>
+    <details class="about"><summary>このアプリについて（版 17）</summary>
+      <p class="hint"><b>版 17（2027-01-02）</b></p><p class="hint" style="display:flex;gap:10px;align-items:center"><img id="icoimg" alt="" width="48" height="48" style="border-radius:11px"><span id="icomsg"></span></p><p class="hint">道路データ © OpenStreetMap contributors。経路 Valhalla（FOSSGIS）。地図 OpenFreeMap © OpenMapTiles。航空写真、地理院地図、地名検索 国土地理院。コマの書式と記号は、2026年FIM世界ラリーレイド選手権の規則を参考にしたものです。</p></details>
+  </div>
   <div id="mapbox"><div id="map" aria-label="地図"></div><svg id="cross" viewBox="-32 -32 64 64" aria-hidden="true"><path d="M0-30V-14M0 30V14M-30 0H-14M30 0H14" stroke="#fff" stroke-width="7"/><path d="M0-29V-14M0 29V14M-29 0H-14M29 0H14" stroke="#cf1f1f" stroke-width="3"/><circle r="5" fill="#cf1f1f" stroke="#fff" stroke-width="2"/></svg><div id="layers" role="group" aria-label="地図の種類"><button data-m="std">地図</button><button data-m="photo">航空写真</button><button data-m="gsi">地理院</button></div></div>
   <div id="panel">
   <div id="mapnote"><span></span><div></div></div>
   <div id="form" data-v="cond">
-    <div id="tabs" role="tablist"><button role="tab" data-t="cond">コマ図ナビ</button><button role="tab" data-t="dirt">ダート登録</button></div>
     <div class="view v-dirt">
+      <div class="head"><button class="back" data-top>‹ トップ</button><h1>ダート登録</h1></div>
       <div id="lib"></div>
       <div class="row"><button class="small" id="addGpx">GPXから登録</button><button class="small" id="bkOut">バックアップ</button><button class="small" id="bkIn">復元</button></div>
       <p class="hint">登録したダートは、コマ図ナビの「経由するダート」で使用する区間を選択できます。</p>
     </div>
     <div class="view v-cond">
+      <div class="head"><button class="back" data-top>‹ トップ</button><h1>コマ図ナビ</h1></div>
       <div class="route"><button class="place" data-k="start"><i></i><span><small>出発</small><b></b><small class="st"></small></span></button><button class="place to" data-k="dest"><i></i><span><small>目的地</small><b></b></span></button><button id="swap" aria-label="出発と目的地を入れ替える"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button></div>
       <div class="opts">
         <div class="opt"><button data-o="avoid">幹線道路<span></span></button><div hidden><div class="seg" id="avoid"></div><p class="hint"></p><label id="hwrow" class="check"><input type="checkbox" id="hw"> 高速道路と有料道路も使う</label></div></div>
@@ -218,9 +238,6 @@ body.riding{background:#16181a;overflow:hidden}
         <div class="opt"><button data-o="cp">チェックポイント<span></span></button><div hidden><div class="seg" id="cp"></div><p class="hint">指定した距離ごとに設置し、通過時刻を記録します。</p></div></div>
         <div class="opt"><button data-o="miss">ミスコースの通知<span></span></button><div hidden><div class="seg" id="miss"></div><p class="hint">通知のみ行います。復帰方向は案内しません。</p></div></div>
       </div>
-      <div class="row"><button class="small" id="openPrev" style="flex:1">前回のコマ図を開く</button></div>
-      <details class="about"><summary>このアプリについて</summary>
-      <p class="hint"><b>版 16（2027-01-02）</b></p><p class="hint" style="display:flex;gap:10px;align-items:center"><img id="icoimg" alt="" width="48" height="48" style="border-radius:11px"><span id="icomsg"></span></p><p class="hint">道路データ © OpenStreetMap contributors。経路 Valhalla（FOSSGIS）。地図 OpenFreeMap © OpenMapTiles。航空写真、地理院地図、地名検索 国土地理院。コマの書式と記号は、2026年FIM世界ラリーレイド選手権の規則を参考にしたものです。</p></details>
     </div>
     <div class="view v-find">
       <div class="head"><button class="back" data-back>‹ 戻る</button><h1 id="fh"></h1></div>
@@ -486,9 +503,10 @@ $('#key').innerHTML=[['<svg viewBox="0 0 60 26">'+way('M2 13H58','var(--rt)',fal
 const S={start:null,dest:null,avoid:1,detour:1.3,hw:false,cp:10,miss:0,...store.get('set',{})};if(S.start&&S.start.live)delete S.start.ok;let dirts=store.get('dirts',[]),blocks=store.get('blocks',[]),cands=[],cur=store.get('route',null),map,lay={},pick=null;
 const save=()=>{store.set('set',S);upd()};
 const OPT={avoid:[[0,'気にしない'],[1,'減らす'],[2,'できるだけ避ける']],detour:[[1,'しない'],[1.3,'1.3倍'],[1.6,'1.6倍'],[2,'2倍']],cp:[[0,'なし'],[5,'5km'],[10,'10km'],[20,'20km']],miss:[[0,'CP不通過時'],[1,'ルート逸脱時']]};
-function view(v){$('#form').dataset.v=v;$('#form').scrollTop=0;$('#make').hidden=v!=='cond';$('#addDirt').hidden=v!=='dirt';document.body.classList.toggle('dirtmode',v==='dirt');$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));$('#ridebtn').hidden=v!=='result';$('#dock').hidden=v==='find'&&$('#msg').hidden;if(lay.route){v==='result'?lay.route.addTo(map):lay.route.remove();for(const k of['pin','block'])v==='dirt'?lay[k].remove():lay[k].addTo(map)}drawDirts()}
-function tab(v){msg('');if(lay.draft)lay.draft.clearLayers();view(v);if(map){map.invalidateSize({pan:false});v==='dirt'?dirts.length&&map.fitBounds(dirts.flatMap(d=>d.shape),{padding:[40,40],maxZoom:15,animate:false}):fitPts()}}
-$$('#tabs button').forEach(b=>b.onclick=()=>b.dataset.t!==$('#form').dataset.v&&tab(b.dataset.t));$('#toDirt').onclick=()=>tab('dirt');
+function view(v){$('#form').dataset.v=v;$('#form').scrollTop=0;$('#make').hidden=v!=='cond';$('#addDirt').hidden=v!=='dirt';document.body.classList.toggle('dirtmode',v==='dirt');$('#ridebtn').hidden=v!=='result';$('#dock').hidden=v==='find'&&$('#msg').hidden;if(lay.route){v==='result'?lay.route.addTo(map):lay.route.remove();for(const k of['pin','block'])v==='dirt'?lay[k].remove():lay[k].addTo(map)}drawDirts()}
+function tab(v){home(false);msg('');if(lay.draft)lay.draft.clearLayers();view(v);if(map){map.invalidateSize({pan:false});v==='dirt'?dirts.length&&map.fitBounds(dirts.flatMap(d=>d.shape),{padding:[40,40],maxZoom:15,animate:false}):fitPts()}}
+function home(on){$('#home').hidden=!on;for(const e of['#mapbox','#panel'])$(e).inert=on;if(on){msg('');upd();$('#home').scrollTop=0}}
+$$('[data-top]').forEach(b=>b.onclick=()=>home(true));$$('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));$('#toDirt').onclick=()=>tab('dirt');
 function upd(){ // 画面の値と、次にやることのボタンをそろえる
   for(const k of['start','dest']){const b=$(`.place[data-k=${k}]`),s=S[k];b.classList.toggle('none',!s);b.querySelector('b').textContent=s?s.name:k==='start'?'出発地を選ぶ':'目的地を選ぶ'}
   const s=S.start,st=$('.place .st');st.className='st'+(s&&!s.ok?' warn':'');st.textContent=!s?'':!s.ok?'出発方向が未設定です':s.h==null?'':`${s.f?'敷地から出て':''}${compass(s.h)}（CAP ${s.h}）へ`;
@@ -496,7 +514,7 @@ function upd(){ // 画面の値と、次にやることのボタンをそろえ�
   set('avoid',val('avoid')+(S.avoid===0&&S.hw?'、高速道路を使用':''));set('detour',val('detour'));set('cp',S.cp?val('cp')+'ごと':'なし');set('miss',val('miss'));set('dirt',on.length?`${on.length}区間、${kc(on.reduce((a,d)=>a+d.len,0))}km`:dirts.length?'経由しない':'登録なし');{const n=blocks.filter(b=>b.on).length;set('block',n?n+'か所':'なし')}
   $('#avoid').nextElementSibling.textContent=['走行しやすい道路を優先します。','国道と主要な県道の利用を減らします。','細い道路を優先します。狭い道路や集落内を通る場合があります。'][S.avoid];$('#hwrow').hidden=S.avoid!==0;
   const m=$('#make');if(!m.disabled)m.textContent=!S.start?'出発地を選ぶ':!S.dest?'目的地を選ぶ':!S.start.ok?'出発方向を設定':'コマ図を作成';
-  $('#openPrev').parentElement.hidden=!cur;$('#swap').disabled=!S.start&&!S.dest}
+  $('#openPrev').hidden=!cur;if(cur)$('#openPrev small').textContent=`${cur.dest?cur.dest+'まで　':''}${kc(cur.total)}km`;$('#dcount').textContent=dirts.length?`登録済み ${dirts.length}区間、${kc(dirts.reduce((a,d)=>a+d.len,0))}km`:'地図の候補やGPXから区間を登録します';$('#swap').disabled=!S.start&&!S.dest}
 function acc(k){$$('.opt>button').forEach(b=>{const o=b.dataset.o===k&&b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o;if(o)b.parentElement.scrollIntoView({block:'nearest',behavior:'smooth'})})}
 function segctl(id,key,opts){$('#'+id).innerHTML=opts.map(([v,t])=>`<label><input type="radio" name="${id}" value="${v}"${S[key]===v?' checked':''}><span>${t}</span></label>`).join('');$('#'+id).onchange=e=>{S[key]=+e.target.value;save()}}
 for(const k in OPT)segctl(k,k,OPT[k]);
@@ -573,7 +591,7 @@ $('#q').onchange=find;$('#q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault
 $$('.place').forEach(b=>b.onclick=()=>openFind(b.dataset.k));
 $$('[data-back]').forEach(b=>b.onclick=()=>{msg('');view('cond')});
 $$('.opt>button').forEach(b=>{b.setAttribute('aria-expanded',false);b.onclick=()=>acc(b.dataset.o)});
-$('#openPrev').onclick=()=>{cands=cands.includes(cur)?cands:[];choose(0);view('result')};
+$('#openPrev').onclick=()=>{home(false);cands=cands.includes(cur)?cands:[];choose(0);view('result')};
 $('#qHere').onclick=async()=>{const k=fk;msg('現在地を取得しています');try{const h=await here();msg('');setPt(k,h,'現在地',k==='start')}catch(x){msg(x.message,true)}};
 $('#qMap').onclick=()=>{if(!map)return msg('地図を読み込めないため選べません。',true);const s=S[fk],c=map.getCenter(),p=s?s.f||s.p:[c.lat,c.lng],z=s?16:map.getZoom();if(fk==='start')return adjust({p,z});
   lay.pin.clearLayers();document.body.classList.add('pos');startPick('',{tap:q=>map.panTo(q)},[['目的地に設定',()=>{const m=mark0();endPick();setPt('dest',[m.lat,m.lng],'地図の地点 '+fmt([m.lat,m.lng]))},'ok'],['やめる',()=>{endPick();drawPins()}]]);
@@ -740,7 +758,7 @@ $('#bk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
 $('#make').onclick=async()=>{msg('');
   if(!S.start)return openFind('start');if(!S.dest)return openFind('dest');
   if(!S.start.ok&&map){let c={...S.start};if(c.live){msg('現在地を取得しています…');try{c.p=await here();delete c.f;msg('')}catch(e){return msg(e.message,true)}}return adjust(c)}
-  const b=$('#make'),tb=x=>$$('#tabs button,#toDirt').forEach(e=>e.disabled=x);b.disabled=true;tb(true);document.body.classList.remove('adj','pos','draw');endPick();drawPins();
+  const b=$('#make'),tb=x=>$$('[data-top],#toDirt').forEach(e=>e.disabled=x);b.disabled=true;tb(true);document.body.classList.remove('adj','pos','draw');endPick();drawPins();
   try{const D=dirts.filter(d=>d.on),out=D.filter(dirtBlk);cands=await build({...S,dirts:D.filter(d=>!out.includes(d))},t=>b.textContent=t+'…');const wn=[out.length?`通行止めのため「${out.map(d=>d.name).join('」「')}」を除外しました。`:'',cands.some(r=>r.hit.length)?`「${[...new Set(cands.flatMap(r=>r.hit))].join('」「')}」の通行止めを回避できない案があります。地図で確認してください。`:''].join('');msg('');choose(0);view('result');if(wn)msg(wn,cands.some(r=>r.hit.length));const w=S.start.h,k0=cur.komas.find(k=>k.kind==='exit')||cur.komas[0];if(w!=null&&adiff(w,k0.outH)>75)msg(`指定した向き（CAP ${w}）には出発できないため、CAP ${k0.cap} で作成しました。変更する場合は「出発方向を変更」を選択してください。${wn}`,true)}
   catch(e){console.error(e);msg(e.message||'作成できませんでした。再度お試しください。',true)}finally{b.disabled=false;tb(false);upd()}
 };
@@ -918,7 +936,7 @@ $('#xNow').onclick=()=>reroute(false);$('#xNext').onclick=()=>reroute(true);
 $('#xUndo').onclick=()=>{if(!undo)return;const u=undo,i=blocks.indexOf(u.b);if(i>=0){blocks.splice(i,1);saveB()}undo=null;restart(u.r);$('#xMsg').textContent='再作成前のコマ図に戻し、通行止めの登録を取り消しました。'};
 $('#ridebtn').onclick=()=>ride(false);$('#demo').onclick=()=>ride(true);
 {const i=$('#icoimg'),m=$('#icomsg');i.onload=()=>{if(!i.dataset.f)m.textContent='ホーム画面用のアイコンを読み込めています'};i.onerror=()=>{if(i.dataset.f)return;i.dataset.f=1;m.textContent='apple-touch-icon.png が同じ場所に見つかりません。内蔵の画像で代用しています';i.src=ICON;$('link[rel=apple-touch-icon]').href=ICON};i.src=$('link[rel=apple-touch-icon]').getAttribute('href')}
-prefs();drawPins();drawBlocks();if(cur)choose(0);view('cond');fitPts();
+prefs();drawPins();drawBlocks();if(cur)choose(0);view('cond');fitPts();home(true);
 </script>
 </body>
 </html>
